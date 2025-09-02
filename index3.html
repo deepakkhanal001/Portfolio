@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepak Khanal | Portfolio</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background: #fdfdfd;
+      color: #333;
+      transition: background 0.4s, color 0.4s;
+    }
+    body.dark-mode {
+      background: #121212;
+      color: #f0f0f0;
+    }
+
+    /* Navbar */
+    header {
+      background: #0077ff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      transition: background 0.4s;
+    }
+    body.dark-mode header {
+      background: #1e1e1e;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+    nav h1 {
+      font-size: 1.5rem;
+      color: white;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #ffdd57;
+    }
+
+    /* Dark Mode Button */
+    .toggle-btn {
+      background: #ffdd57;
+      color: #333;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .toggle-btn:hover {
+      background: white;
+      color: #0077ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 120px 20px;
+      background: linear-gradient(135deg, #0077ff, #00bfff);
+      color: white;
+      animation: fadeIn 1.5s ease-in;
+    }
+    body.dark-mode .hero {
+      background: linear-gradient(135deg, #222, #111);
+    }
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    .hero .highlight {
+      color: #ffdd57;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 28px;
+      background: #fff;
+      color: #0077ff;
+      font-weight: bold;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: #ffdd57;
+      color: #333;
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 20px;
+      text-align: center;
+      animation: fadeUp 1s ease-in;
+    }
+    .section h2 {
+      margin-bottom: 25px;
+      font-size: 2.2rem;
+      color: #0077ff;
+      position: relative;
+    }
+    body.dark-mode .section h2 {
+      color: #ffdd57;
+    }
+    .section h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: currentColor;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* About */
+    #about p {
+      max-width: 750px;
+      margin: auto;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* Projects */
+    .projects {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      width: 280px;
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    body.dark-mode .card {
+      background: #222;
+      color: #f0f0f0;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* Contact */
+    .contact p {
+      font-size: 1.1rem;
+      margin: 10px 0;
+    }
+    .contact a {
+      color: #0077ff;
+      font-weight: bold;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact a:hover {
+      color: #ffdd57;
+      text-decoration: underline;
+    }
+    body.dark-mode .contact a {
+      color: #ffdd57;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background: #222;
+      color: white;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <h1 class="logo">My Portfolio</h1>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Hi, I'm <span class="highlight">Deepak Khanal</span></h2>
+    <p>A passionate BCA student & aspiring Web Developer 🚀</p>
+    <a href="#projects" class="btn">Explore My Work</a>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      I’m Deepak, currently studying <b>BCA</b> in Nepal with a focus on <b>Information Technology</b>.  
+      I love solving problems with code and exploring areas like <b>C, C++, Java, and Cybersecurity</b>.  
+      My dream is to work with innovative companies like <b>Tesla</b> and contribute to future technology.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <img src="https://via.placeholder.com/280x150.png?text=Hospital+System" alt="Hospital Management">
+        <h3>Hospital Management System</h3>
+        <p>Built in C with doctor slots, patient records & reporting features.</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/280x150.png?text=IoT+Presentation" alt="IoT Project">
+        <h3>IoT Research</h3>
+        <p>Professional IoT presentation with animations & PhD-level depth.</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/280x150.png?text=Cybersecurity+Labs" alt="Cybersecurity">
+        <h3>Cybersecurity Labs</h3>
+        <p>Learning cybersecurity via TryHackMe & hands-on practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:d.khanal897@gmail.com">d.khanal897@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/deepakkhanal001" target="_blank">github.com/deepakkhanal001</a></p>
+    <p>LinkedIn: <a href="#" target="_blank">linkedin.com/in/deepakkhanal</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Deepak Khanal | Designed with ❤️ and passion</p>
+  </footer>
+
+  <!-- Dark Mode Toggle -->
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>
